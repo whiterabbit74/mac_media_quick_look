@@ -1,0 +1,125 @@
+
+Technical spec — “Video Quick Look (macOS 15+)”
+
+1) Goal
+
+Press Space in Finder → custom Quick Look UI with split-view:
+left — video player, right — technical metadata (codec, FPS, bitrate, resolution, duration, audio layout, etc.). Implemented as a view-based Quick Look preview extension (modern API, not legacy .qlgenerator).  ￼
+
+2) Platform & packaging
+	•	OS: macOS 15+ (Sequoia).
+	•	CPU: Apple Silicon first; Intel works if you build universal.
+	•	Deliverable: standalone host app whose only job is to embed and register a Quick Look Preview Extension target. Users enable it in System Settings → General → Login Items & Extensions → Quick Look (Sequoia).  ￼
+
+3) Playback strategy (maximum format support)
+
+Primary backend — VLCKit (libVLC)
+	•	Rationale: libVLC gives broad container/codec coverage (MKV/WebM/AVI/TS/PS/MP4/MOV…; H.264/H.265, VP8/VP9, AV1 via dav1d; AC-3/E-AC-3, DTS, TrueHD, AAC, Vorbis, Opus, FLAC; bitmap/text subtitles).  ￼
+	•	Hardware decode: use VideoToolbox when available (libVLC/FFmpeg path).  ￼
+	•	License: LGPL-2.1+ (ok for non-MAS). Ship as a dynamic framework, include license texts & attributions.  ￼
+
+Optional secondary path — AVKit (AVPlayerView)
+	•	Keep a minimal adapter to fallback to AVKit for cases where Apple’s pipeline is preferable (e.g., some ProRes/HDR quirks). Uses AVPlayerView on macOS.  ￼
+	•	Not required for format coverage; VLCKit remains default.
+
+Why not AVKit only? AVFoundation doesn’t natively handle Matroska/WebM and many legacy containers — you’d lose MKV/AVI/TS coverage.  ￼
+
+4) Architecture
+	•	Targets:
+	1.	App (host) — signs & contains the extension; no UI beyond “About”.
+	2.	Quick Look Preview Extension — principal object provides a view-based preview controller.
+	•	Main modules inside extension:
+	•	PlayerHostView (NSView): owns either VLCVideoView (+ VLCMediaPlayer) or AVPlayerView.  ￼
+	•	MetadataPane (NSView): right column (stack/table).
+	•	MediaProbe: pulls track info (codec/FPS/bitrate/size/channels) via libVLC media tracks; falls back to lightweight AVFoundation keys for Apple containers.  ￼
+	•	CodecMapper: pretty names for FourCC/IDs; HDR flags if reported.
+	•	App-extension safety: set “Require Only App-Extension-Safe API” = YES; link embedded frameworks correctly.  ￼
+
+5) Supported formats (baseline)
+	•	Containers: MP4/MOV, MKV/WebM, AVI, MPEG-PS/VOB, MPEG-TS/M2TS/MTS, Ogg/OGM, ASF/WMV (decoding), plus more via libVLC.  ￼
+	•	Video codecs: H.264/AVC, H.265/HEVC (8/10-bit), AV1 (dav1d), VP8/VP9, MPEG-2, MPEG-4 Part 2, ProRes, DV, MJPEG… (subject to libVLC build).  ￼
+	•	Audio: AAC/HE-AAC, AC-3/E-AC-3, DTS/DTS-HD, TrueHD, MP3, Vorbis, Opus, FLAC, PCM, etc.  ￼
+	•	Subtitles: SRT, WebVTT, SSA/ASS, PGS/VobSub, etc.  ￼
+
+6) UI/UX (English-only strings)
+	•	Split-view (resizable):
+	•	Left: player view with play/pause, scrubber, time labels; fit/fill toggle; mute; track selection (audio/subs) if multiple tracks.
+	•	Right: “Technical Details” as grouped rows:
+	•	Video: Codec, FPS (integer or “≈” if non-integer ratio), Resolution (consider rotated), Bitrate (per-track if reported), Pixel format / bit depth (if available), Color primaries / transfer / matrix (if available), HDR tags (PQ/HLG if present).
+	•	Audio: Codec, Channels/Channel layout, Sample rate, Bitrate (if reported).
+	•	File: Container, Duration, File size, Path.
+	•	Keyboard: Space (close), Left/Right (seek), Return (play/pause).
+	•	Dark/Light: auto.
+
+7) Metadata extraction (exact sources)
+	•	Primary: libvlc_media_parse_with_options then libvlc_media_tracks_get → per-track info (codec fourcc, bitrate, fps num/den, width/height, channels/samplerate).  ￼
+	•	FPS rendering: if frameRateNum/Den present → display num/den (and decimal). If not, show “—”.  ￼
+	•	Bitrate: use track bitrates when present; fallback to total bitrate if libVLC exposes it; final fallback = fileSize*8/duration (mark as “estimated”).
+	•	Apple containers: optionally load AVAsset keys for color primaries / transfer / YCbCr matrix & rotation (cheap, non-decoding).  ￼
+
+8) Performance
+	•	Parse asynchronously; show skeleton in right pane, then fill.
+	•	Startup target: first meaningful paint ≤ ~250 ms on local SSD for common files (H.264, HEVC).
+	•	Prefer VideoToolbox HW decode where possible (libVLC args), with software fallback.  ￼
+
+9) Error handling
+	•	Unplayable file: show metadata only and a neutral “Can’t render video” banner.
+	•	Missing fields: render “—” with tooltip “not provided by parser”.
+	•	Corrupted media: player errors surfaced non-modally.
+
+10) Security & sandbox
+
+Quick Look hands the extension a security-scoped URL; no extra entitlements needed for read-only preview. Use only app-extension-safe APIs.  ￼
+
+11) Build & signing
+	•	Sign host app + extension + embedded VLCKit (dynamic).
+	•	Set App Sandbox appropriately (no network needed for local preview; network allowed if you want to preview URLs).
+	•	Provide LGPL notices for VLCKit in Credits.rtf.  ￼
+
+12) Info.plist (extension)
+	•	NSExtensionPointIdentifier = "com.apple.quicklook.preview"
+	•	NSExtensionPrincipalClass = PreviewViewController
+	•	QLSupportedContentTypes: use broad types like public.movie, plus explicit UTTypes (e.g., org.matroska.mkv, org.webmproject.webm, public.mpeg-2-transport-stream, etc.). (You can also detect by file extension at runtime.)  ￼
+
+13) Minimal implementation sketch (Swift)
+
+final class PreviewViewController: NSViewController, QLPreviewingController {
+    private let playerHost = PlayerHostView()  // wraps VLCVideoView or AVPlayerView
+    private let metaPane = MetadataPane()
+
+    override func loadView() {
+        let split = NSSplitView()
+        // add subviews, set constraints, default splitter position
+        self.view = split
+    }
+
+    func preparePreviewOfFile(at url: URL, completionHandler: @escaping (Error?) -> Void) {
+        Task { @MainActor in
+            do {
+                try await playerHost.load(url)              // prefer VLCKit
+                let info = try await MediaProbe.probe(url)  // libVLC tracks (+ optional AVAsset keys)
+                metaPane.render(info)
+                completionHandler(nil)
+            } catch {
+                metaPane.renderError(error)
+                completionHandler(nil) // don't block Quick Look on metadata errors
+            }
+        }
+    }
+}
+
+	•	VLCKit usage (Cocoa): VLCVideoView inside PlayerHostView + VLCMediaPlayer for control.  ￼
+	•	AVKit fallback (optional): AVPlayerView branch for MOV/ProRes edge-cases.  ￼
+
+14) QA checklist
+	•	MP4/H.264, MOV/ProRes, MKV/H.265, MKV/AV1, WebM/VP9, TS/H.264 — play & report metadata.
+	•	Multiple audio/sub tracks: selection works; metadata lists all tracks.
+	•	Variable frame rate: shows non-integer FPS (≈ marker).
+	•	Very large files (≥ 20 GB): UI stays responsive; metadata fills incrementally.
+	•	Dark/Light mode, full screen Quick Look — OK.
+	•	Enable/disable extension in System Settings — appears as expected.  ￼
+
+15) Risks / notes
+	•	AV1 hardware decode availability varies by OS/GPU; software decode via dav1d still works but costs CPU on older Macs.  ￼
+	•	Some fields (bit depth, HDR mastering data) may not always be exposed by libVLC; mark them as “n/a” when absent.
+	•	Quick Look is memory/time-budgeted; keep the player lightweight and avoid heavy background analysis. (WWDC sessions & docs recommend modern extensions over legacy generators.)  ￼
