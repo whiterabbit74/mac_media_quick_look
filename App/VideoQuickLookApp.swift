@@ -16,6 +16,7 @@ struct VideoQuickLookApp: App {
                 Text("Select a video in Finder and press Space.\nIf nothing changes, turn the extension on under Quick Look in System Settings.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button("Open Extension Settings") {
                     openURL(URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")!)
                 }
