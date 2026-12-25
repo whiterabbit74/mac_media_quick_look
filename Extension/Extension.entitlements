@@ -6,5 +6,9 @@
 	<true/>
 	<key>com.apple.security.files.user-selected.read-only</key>
 	<true/>
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.apple.coremedia.routingcontext.xpc</string>
+	</array>
 </dict>
 </plist>

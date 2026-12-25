@@ -1,112 +1,74 @@
-# Video Quick Look Extension for macOS
+<p align="center">
+  <img src="docs/icon.svg" width="128" alt="Video Quick Look icon">
+</p>
 
-A modern Quick Look extension that provides enhanced video preview capabilities with detailed technical metadata display.
+<h1 align="center">Video Quick Look</h1>
 
-![Preview](preview-screenshot.png)
+<p align="center">Press Space on an MKV or WebM file in Finder and watch it, with the technical details alongside.</p>
 
-## Features
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-15%2B-6a5cff" alt="macOS 15 or later">
+  <img src="https://img.shields.io/badge/Swift-6-ff8a1f" alt="Swift 6">
+  <img src="https://img.shields.io/badge/dependencies-none-2b1fb8" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
+</p>
 
-- **Split-view interface**: Video player on the left, technical metadata on the right
-- **Broad format support**: MP4, MOV, MKV, WebM, AVI, and many more via VLCKit
-- **Hardware acceleration**: Leverages VideoToolbox when available
-- **Comprehensive metadata**: Codec info, resolution, frame rate, bitrate, HDR details
-- **Modern architecture**: Uses the latest Quick Look Preview Extension API (not legacy generators)
-- **macOS 15+ ready**: Built for Sequoia and later
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
+  <img src="docs/preview-light.png" alt="Quick Look playing an MKV file, with codec, audio, subtitle and file details on the right">
+</picture>
 
-## Architecture
+Finder shows only an icon for Matroska and WebM files. This Quick Look extension plays them and lists the codec, resolution, frame rate, bit depth, HDR format, audio tracks, subtitles and bitrate.
 
-The project consists of two main components:
+It does not bundle FFmpeg or VLC. A small Swift demuxer reads the container, and the decoders already in macOS do the rest.
 
-1. **VideoQuickLook.app**: Host application that contains and registers the extension
-2. **VideoQuickLookExtension**: The actual Quick Look extension that provides preview functionality
+## Supported formats
 
-## Key Components
+| Files | Video | Audio |
+| --- | --- | --- |
+| `.mkv`, `.webm` | H.264, HEVC, VP9, AV1¹ | AAC, AC-3, E-AC-3, MP3, Opus, FLAC |
+| `.m4v`, `.ts`, `.mts` | Whatever macOS plays | Whatever macOS plays |
 
-- **PreviewViewController**: Main Quick Look controller implementing `QLPreviewingController`
-- **PlayerHostView**: Video player wrapper (VLCKit primary, AVKit fallback)
-- **MetadataPane**: Organized display of technical information
-- **MediaProbe**: Metadata extraction using libVLC and AVFoundation
-- **CodecMapper**: Human-readable codec names and HDR detection
+¹ On Macs with a hardware AV1 decoder (M3 and later).
 
-## Supported Formats
+- **Unsupported video**, such as VP8 or MPEG-2 in an MKV, still gets the full details pane.
+- **Unsupported audio**, such as DTS, TrueHD or Vorbis, plays silently unless the file has another track that macOS can decode.
+- **Subtitles** are listed but not drawn.
+- **`.mp4` and `.mov`** always open in Apple's own preview. macOS does not let extensions replace it.
 
-### Containers
-- MP4/MOV, MKV/WebM, AVI
-- MPEG-PS/VOB, MPEG-TS/M2TS/MTS  
-- Ogg/OGM, ASF/WMV, FLV
+## Install
 
-### Video Codecs
-- H.264/AVC, H.265/HEVC (8/10-bit)
-- AV1 (via dav1d), VP8/VP9
-- MPEG-2, MPEG-4 Part 2
-- Apple ProRes (all variants)
-- DV, Motion JPEG
+You need macOS 15 or later and Xcode 16 or later.
 
-### Audio Codecs
-- AAC/HE-AAC, AC-3/E-AC-3
-- DTS/DTS-HD, TrueHD
-- MP3, Vorbis, Opus, FLAC, PCM
+```bash
+git clone https://github.com/whiterabbit74/mac_media_quick_look.git
+cd mac_media_quick_look
+./build.sh install
+```
 
-## Installation
+Then select an `.mkv` in Finder and press Space. If you still see only an icon, turn the extension on in **System Settings → General → Login Items & Extensions → Quick Look**.
 
-1. Open `VideoQuickLook/VideoQuickLook.xcodeproj` in Xcode
-2. Build and run the project
-3. Install the built application
-4. Enable in **System Settings → General → Login Items & Extensions → Quick Look**
-5. Press Space on any video file in Finder to preview
+To uninstall, delete `/Applications/VideoQuickLook.app`.
 
-## Requirements
+## How it works
 
-- macOS 15.0+ (Sequoia)
-- Xcode 15.0+
-- Apple Silicon (Intel supported via universal builds)
+| File | Role |
+| --- | --- |
+| [`Matroska.swift`](Extension/Matroska.swift) | Reads tracks, the seek index and packets from a memory-mapped file |
+| [`SampleFormat.swift`](Extension/SampleFormat.swift) | Describes each track to VideoToolbox and Core Audio |
+| [`MatroskaPlayer.swift`](Extension/MatroskaPlayer.swift) | Feeds packets to the system renderers and keeps audio and video in sync |
+| [`MediaInfo.swift`](Extension/MediaInfo.swift) | Collects the values for the details pane |
+| [`PreviewViewController.swift`](Extension/PreviewViewController.swift) | The Quick Look entry point |
 
-## Dependencies
+## Development
 
-- **VLCKit**: Primary media engine (LGPL-2.1+) - *needs to be added*
-- **AVFoundation**: Fallback and metadata enhancement
-- **QuickLookUI**: Quick Look integration
+```bash
+./build.sh        # build/VideoQuickLook.app
+./build.sh test   # unit tests, including 20,000 randomly damaged files
+```
 
-## Usage
-
-Once installed and enabled:
-
-1. Select any supported video file in Finder
-2. Press the Space bar to open Quick Look
-3. Enjoy the enhanced preview with technical details
-
-### Keyboard Controls
-
-- **Space**: Close Quick Look
-- **Left/Right arrows**: Seek backward/forward
-- **Return**: Play/pause
-
-## Implementation Notes
-
-This is a reference implementation using AVFoundation as the primary media engine. For production use, integrate VLCKit for broader format support:
-
-1. Add VLCKit framework to the project
-2. Update `PlayerHostView` to use `VLCMediaPlayer` and `VLCVideoView`
-3. Modify `MediaProbe` to use `libvlc_media_parse_with_options` for metadata
-4. Include LGPL license notices
-
-## Documentation
-
-Detailed documentation is available in the `aidocs/` folder:
-
-- [Architecture Overview](aidocs/ARCHITECTURE.md)
-- [Development Guide](aidocs/DEVELOPMENT.md)
+The Xcode project is generated from `project.yml`. After changing that file, install [XcodeGen](https://github.com/yonaskolb/XcodeGen) and run the script again. Set `SIGN_IDENTITY` and `TEAM_ID` to sign with your own certificate.
 
 ## License
 
-This project implementation is provided as reference code. When using VLCKit, comply with LGPL-2.1+ licensing requirements.
-
-## Contributing
-
-This is a reference implementation based on the technical specification. For production deployments, consider:
-
-- Adding VLCKit integration for broader format support
-- Implementing comprehensive error handling
-- Adding localization support
-- Performance optimizations for large files
-- Enhanced HDR metadata detection
+[MIT](LICENSE)

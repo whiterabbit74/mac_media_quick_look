@@ -23,6 +23,20 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
+        # Macs without another video app installed do not know these types.
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.matroska.mkv
+            UTTypeDescription: Matroska video
+            UTTypeConformsTo: [public.movie]
+            UTTypeTagSpecification:
+              public.filename-extension: [mkv]
+              public.mime-type: [video/x-matroska]
+          - UTTypeIdentifier: org.webmproject.webm
+            UTTypeDescription: WebM video
+            UTTypeConformsTo: [public.movie]
+            UTTypeTagSpecification:
+              public.filename-extension: [webm]
+              public.mime-type: [video/webm]
     entitlements:
       path: App/App.entitlements
       properties:
@@ -48,19 +62,19 @@ targets:
             QLIsDataBasedPreview: false
             QLSupportsSearchableItems: false
             QLSupportedContentTypes:
-              - public.movie
-              - public.mpeg-4
+              - org.matroska.mkv
+              - org.webmproject.webm
               - com.apple.m4v-video
-              - com.apple.quicktime-movie
-              - public.3gpp
-              - public.3gpp2
-              - public.avi
               - public.mpeg-2-transport-stream
+              - public.avchd-mpeg-2-transport-stream
     entitlements:
       path: Extension/Extension.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-only: true
+        # The Quick Look sandbox blocks this service, and AVSampleBufferAudioRenderer fails without it.
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - com.apple.coremedia.routingcontext.xpc
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rabbitmade.videoquicklook.preview
@@ -68,7 +82,7 @@ targets:
   Tests:
     type: bundle.unit-test
     platform: macOS
-    sources: [Tests, Extension/MediaInfo.swift]
+    sources: [Tests, Extension/MediaInfo.swift, Extension/Matroska.swift, Extension/SampleFormat.swift, Extension/MatroskaPlayer.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rabbitmade.videoquicklook.tests

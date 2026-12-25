@@ -19,7 +19,7 @@ final class MediaInfoTests: XCTestCase {
 
         let info = await MediaInfo.load(url)
 
-        XCTAssertFalse(info.isPlayable)
+        guard case .unplayable = info.source else { return XCTFail("expected unplayable") }
         XCTAssertTrue(info.sections.last!.rows.contains { $0.label == "Size" })
     }
 }

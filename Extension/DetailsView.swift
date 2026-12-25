@@ -16,6 +16,7 @@ struct DetailsView: View {
                                 Spacer(minLength: 12)
                                 Text(row.value)
                                     .multilineTextAlignment(.trailing)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .textSelection(.enabled)
                             }
                             .accessibilityElement(children: .combine)

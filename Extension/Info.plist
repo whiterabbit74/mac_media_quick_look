@@ -28,14 +28,11 @@
 			<false/>
 			<key>QLSupportedContentTypes</key>
 			<array>
-				<string>public.movie</string>
-				<string>public.mpeg-4</string>
+				<string>org.matroska.mkv</string>
+				<string>org.webmproject.webm</string>
 				<string>com.apple.m4v-video</string>
-				<string>com.apple.quicktime-movie</string>
-				<string>public.3gpp</string>
-				<string>public.3gpp2</string>
-				<string>public.avi</string>
 				<string>public.mpeg-2-transport-stream</string>
+				<string>public.avchd-mpeg-2-transport-stream</string>
 			</array>
 			<key>QLSupportsSearchableItems</key>
 			<false/>

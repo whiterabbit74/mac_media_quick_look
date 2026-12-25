@@ -8,12 +8,21 @@
 
 /* Begin PBXBuildFile section */
 		26E495AD687DFBB577538963 /* MediaInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B366D093DC3D6849632DD2 /* MediaInfo.swift */; };
+		43D81C39F849106AB7959237 /* SampleFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24205068530CDE861841B832 /* SampleFormat.swift */; };
+		4EA873C4A8D2FDD7C5A21BC5 /* MatroskaPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8453389314DF003557343C35 /* MatroskaPlayer.swift */; };
+		6A87A46D7289AB4D2E798EC8 /* MatroskaPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B021BC1CC87E3A469E9B69D /* MatroskaPlayerView.swift */; };
 		80FCA22623DC5B388FD8D8FE /* MediaInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12D018C25CC5933EF220F4C /* MediaInfoTests.swift */; };
 		8DDB89552A45FE6D0A165B4D /* VideoQuickLookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E6C460B03D9A2D7B0BCEE5 /* VideoQuickLookApp.swift */; };
 		A5A26F1358D40449F2B56E5A /* VideoQuickLookExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3D0CD208FEF71FBEF04F5301 /* VideoQuickLookExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A6CC5A73913B48520F30B6C2 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D28D32C8A14F424F13BF9AAF /* PreviewViewController.swift */; };
+		A841252521044EBE4B08C3DD /* MatroskaPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8453389314DF003557343C35 /* MatroskaPlayer.swift */; };
 		ABB4D99F42BCA4570E45B337 /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F824660CCE95F4537D645E /* DetailsView.swift */; };
+		B147FD17A10C34D4124FC687 /* SampleFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24205068530CDE861841B832 /* SampleFormat.swift */; };
+		DC1A3AD500A93BF1865AD778 /* Matroska.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E2488CFED10D5258A013F7E /* Matroska.swift */; };
+		DCDCD3FD3B5329475BAE2133 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35A5EDA30CEF42FD0DFCC35A /* Assets.xcassets */; };
 		F45DE1977D8E81602F791094 /* MediaInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B366D093DC3D6849632DD2 /* MediaInfo.swift */; };
+		F59E1537FD3A0DCBA94E846E /* MatroskaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE80B03A5A1E2414BC12E4F /* MatroskaTests.swift */; };
+		FD04857CF0DFECEDD7EF0F81 /* Matroska.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E2488CFED10D5258A013F7E /* Matroska.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,15 +51,21 @@
 
 /* Begin PBXFileReference section */
 		1B27DB6CC7BD30AFC249654E /* Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Extension.entitlements; sourceTree = "<group>"; };
+		24205068530CDE861841B832 /* SampleFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleFormat.swift; sourceTree = "<group>"; };
 		31B366D093DC3D6849632DD2 /* MediaInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaInfo.swift; sourceTree = "<group>"; };
+		35A5EDA30CEF42FD0DFCC35A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		389CDE16334AEE5198828E84 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		3B021BC1CC87E3A469E9B69D /* MatroskaPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatroskaPlayerView.swift; sourceTree = "<group>"; };
 		3D0CD208FEF71FBEF04F5301 /* VideoQuickLookExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VideoQuickLookExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4A68C519A591EA535AFA3448 /* VideoQuickLook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VideoQuickLook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E2488CFED10D5258A013F7E /* Matroska.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matroska.swift; sourceTree = "<group>"; };
 		75A09EF14C293DD289CE0E6F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		807F932EE8434D369CBA9C07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8453389314DF003557343C35 /* MatroskaPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatroskaPlayer.swift; sourceTree = "<group>"; };
 		C4DF05CE04DEB16EBA3AAE4A /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D28D32C8A14F424F13BF9AAF /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		D2E6C460B03D9A2D7B0BCEE5 /* VideoQuickLookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoQuickLookApp.swift; sourceTree = "<group>"; };
+		DEE80B03A5A1E2414BC12E4F /* MatroskaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatroskaTests.swift; sourceTree = "<group>"; };
 		E12D018C25CC5933EF220F4C /* MediaInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaInfoTests.swift; sourceTree = "<group>"; };
 		E8F824660CCE95F4537D645E /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -59,6 +74,7 @@
 		14A4DEB098B9163CD58D1C0B /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				DEE80B03A5A1E2414BC12E4F /* MatroskaTests.swift */,
 				E12D018C25CC5933EF220F4C /* MediaInfoTests.swift */,
 			);
 			path = Tests;
@@ -70,8 +86,12 @@
 				E8F824660CCE95F4537D645E /* DetailsView.swift */,
 				1B27DB6CC7BD30AFC249654E /* Extension.entitlements */,
 				807F932EE8434D369CBA9C07 /* Info.plist */,
+				4E2488CFED10D5258A013F7E /* Matroska.swift */,
+				8453389314DF003557343C35 /* MatroskaPlayer.swift */,
+				3B021BC1CC87E3A469E9B69D /* MatroskaPlayerView.swift */,
 				31B366D093DC3D6849632DD2 /* MediaInfo.swift */,
 				D28D32C8A14F424F13BF9AAF /* PreviewViewController.swift */,
+				24205068530CDE861841B832 /* SampleFormat.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -80,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				389CDE16334AEE5198828E84 /* App.entitlements */,
+				35A5EDA30CEF42FD0DFCC35A /* Assets.xcassets */,
 				75A09EF14C293DD289CE0E6F /* Info.plist */,
 				D2E6C460B03D9A2D7B0BCEE5 /* VideoQuickLookApp.swift */,
 			);
@@ -114,6 +135,7 @@
 			buildConfigurationList = 6D2F14DFE01795E815545403 /* Build configuration list for PBXNativeTarget "VideoQuickLook" */;
 			buildPhases = (
 				1F53411F794E3E20D691C3DF /* Sources */,
+				6571541AC5815B80B74CCD55 /* Resources */,
 				1D17D498773FF466DE133718 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -203,6 +225,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		6571541AC5815B80B74CCD55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCDCD3FD3B5329475BAE2133 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		1F53411F794E3E20D691C3DF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -216,8 +249,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC1A3AD500A93BF1865AD778 /* Matroska.swift in Sources */,
+				4EA873C4A8D2FDD7C5A21BC5 /* MatroskaPlayer.swift in Sources */,
+				F59E1537FD3A0DCBA94E846E /* MatroskaTests.swift in Sources */,
 				26E495AD687DFBB577538963 /* MediaInfo.swift in Sources */,
 				80FCA22623DC5B388FD8D8FE /* MediaInfoTests.swift in Sources */,
+				B147FD17A10C34D4124FC687 /* SampleFormat.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,8 +263,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABB4D99F42BCA4570E45B337 /* DetailsView.swift in Sources */,
+				FD04857CF0DFECEDD7EF0F81 /* Matroska.swift in Sources */,
+				A841252521044EBE4B08C3DD /* MatroskaPlayer.swift in Sources */,
+				6A87A46D7289AB4D2E798EC8 /* MatroskaPlayerView.swift in Sources */,
 				F45DE1977D8E81602F791094 /* MediaInfo.swift in Sources */,
 				A6CC5A73913B48520F30B6C2 /* PreviewViewController.swift in Sources */,
+				43D81C39F849106AB7959237 /* SampleFormat.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
