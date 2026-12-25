@@ -39,7 +39,7 @@ It does not bundle FFmpeg or VLC. A small Swift demuxer reads the container, and
 ## Install
 
 1. Download [VideoQuickLook.dmg](https://github.com/whiterabbit74/mac_media_quick_look/releases/latest/download/VideoQuickLook.dmg). It needs macOS 15 or later, on Apple silicon or Intel.
-2. Drag the app to **Applications** and open it. macOS blocks the first launch because this build is signed but not yet notarized by Apple. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
+2. Drag the app to **Applications** and open it once.
 3. Select an `.mkv` in Finder and press Space.
 
 If you still see only an icon, turn the extension on in **System Settings → General → Login Items & Extensions → Quick Look**.
