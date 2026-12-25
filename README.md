@@ -38,15 +38,11 @@ It does not bundle FFmpeg or VLC. A small Swift demuxer reads the container, and
 
 ## Install
 
-You need macOS 15 or later and Xcode 16 or later.
+1. Download [VideoQuickLook.dmg](https://github.com/whiterabbit74/mac_media_quick_look/releases/latest/download/VideoQuickLook.dmg). It needs macOS 15 or later, on Apple silicon or Intel.
+2. Drag the app to **Applications** and open it. macOS blocks the first launch because this build is signed but not yet notarized by Apple. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
+3. Select an `.mkv` in Finder and press Space.
 
-```bash
-git clone https://github.com/whiterabbit74/mac_media_quick_look.git
-cd mac_media_quick_look
-./build.sh install
-```
-
-Then select an `.mkv` in Finder and press Space. If you still see only an icon, turn the extension on in **System Settings → General → Login Items & Extensions → Quick Look**.
+If you still see only an icon, turn the extension on in **System Settings → General → Login Items & Extensions → Quick Look**.
 
 To uninstall, delete `/Applications/VideoQuickLook.app`.
 
@@ -62,9 +58,14 @@ To uninstall, delete `/Applications/VideoQuickLook.app`.
 
 ## Development
 
+You need Xcode 16 or later.
+
 ```bash
-./build.sh        # build/VideoQuickLook.app
-./build.sh test   # unit tests, including 20,000 randomly damaged files
+git clone https://github.com/whiterabbit74/mac_media_quick_look.git
+cd mac_media_quick_look
+./build.sh install   # build and copy to /Applications
+./build.sh           # build only, to build/VideoQuickLook.app
+./build.sh test      # unit tests, including 20,000 randomly damaged files
 ```
 
 The Xcode project is generated from `project.yml`. After changing that file, install [XcodeGen](https://github.com/yonaskolb/XcodeGen) and run the script again. Set `SIGN_IDENTITY` and `TEAM_ID` to sign with your own certificate.
